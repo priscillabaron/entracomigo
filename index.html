@@ -2032,7 +2032,9 @@ function enviaFormulario(form, confirmacao, origem) {
 enviaFormulario($("form-contato"), $("confirmacao-contato"), "contato");
 enviaFormulario($("form-captura"), $("confirmacao-captura"), "captura");
 
-// Card de captura: abre depois de 7 segundos, uma vez por visita
+// Card de captura: abre depois de 7 segundos, uma vez por visita.
+// DESLIGADO por enquanto, a pedido da Pri. Para voltar a mostrar, troque false por true.
+const MOSTRAR_CAPTURA = false;
 const captura = $("captura");
 const chaveCaptura = "midiakit_captura_vista";
 let focoAnterior = null;
@@ -2063,7 +2065,7 @@ function tecladoCaptura(e) {
 }
 $("captura-fechar").addEventListener("click", fechaCaptura);
 captura.addEventListener("click", (e) => { if (e.target === captura) fechaCaptura(); });
-if (!jaViu()) setTimeout(abreCaptura, 7000);
+if (MOSTRAR_CAPTURA && !jaViu()) setTimeout(abreCaptura, 7000);
 
 // Idiomas: traduz a página toda (o HTML e o que os dados já montaram) e liga o seletor PT, EN e ES
 function traduzPagina() {
